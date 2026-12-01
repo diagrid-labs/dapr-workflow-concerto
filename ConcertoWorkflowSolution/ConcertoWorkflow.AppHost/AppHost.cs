@@ -38,8 +38,11 @@ File.WriteAllText(daprConfigPath, $"""
     """);
 
 var statestorePassword = builder.AddParameter("cache-password", "state-store-123", secret: true);
+// note: The image tag is pinned to an exact version and is bumped by hand,
+// because Dependabot can't see tags in C# code.
 var statestore = builder
     .AddValkey("statestore", 16379, statestorePassword)
+    .WithImageTag("9.1.2")
     .WithContainerName("workflow-state")
     .WithDataVolume("workflow-state-data");
 

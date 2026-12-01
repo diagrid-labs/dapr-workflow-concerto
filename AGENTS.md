@@ -31,7 +31,7 @@ It listens on `http://localhost:9090` and auto-discovers the state store from th
 
 ## Back-end rules
 
-- C# .NET 10, ASP.NET Core Minimal API style. Dapr.Workflow + Dapr.Client SDK v1.18.4, Aspire 13.4.6, CommunityToolkit.Aspire.Hosting.Dapr v13.0.0.
+- C# .NET 10, ASP.NET Core Minimal API style. Dapr.Workflow + Dapr.Client SDK v1.19.1, Aspire 13.6.5, CommunityToolkit.Aspire.Hosting.Dapr v13.0.0.
 - Keep code small and modular. Do not introduce unnecessary new classes or files.
 - Workflow pattern: `MusicWorkflow` calibrates per-activity overhead with `MeasureLatencyActivity`, then loops through the score's notes via `SendNoteActivity`.
 - Alternative workflow versions used during the live demo live next to it as `MusicWorkflowV2..V7.cs.temp` (V2/V5/V7 repeat with `ContinueAsNew`, V3 single-note `ContinueAsNew`, V4 fan-out/fan-in, V6 `WaitForExternalEventAsync("approve")`). The `.cs.temp` extension keeps them out of the build; they are swapped in by renaming.
