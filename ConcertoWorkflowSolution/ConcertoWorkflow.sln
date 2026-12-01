@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NoteStreamApp", "NoteStream
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertoWorkflow.Tests", "ConcertoWorkflow.Tests\ConcertoWorkflow.Tests.csproj", "{FDF8E393-7FF5-4707-9E56-10AF4DC368E7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertoWorkflow.SmokeTests", "ConcertoWorkflow.SmokeTests\ConcertoWorkflow.SmokeTests.csproj", "{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{FDF8E393-7FF5-4707-9E56-10AF4DC368E7}.Release|x64.Build.0 = Release|Any CPU
 		{FDF8E393-7FF5-4707-9E56-10AF4DC368E7}.Release|x86.ActiveCfg = Release|Any CPU
 		{FDF8E393-7FF5-4707-9E56-10AF4DC368E7}.Release|x86.Build.0 = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|x64.Build.0 = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Debug|x86.Build.0 = Debug|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|x64.ActiveCfg = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|x64.Build.0 = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|x86.ActiveCfg = Release|Any CPU
+		{AB32AA31-2FD8-4499-8A9E-32B7294BFF1B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

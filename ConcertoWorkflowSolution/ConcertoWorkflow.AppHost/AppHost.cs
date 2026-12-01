@@ -1,9 +1,13 @@
 using System.Reflection;
 using CommunityToolkit.Aspire.Hosting.Dapr;
+using Aspire.Hosting.Lifecycle;
+using ConcertoWorkflow.AppHost;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 builder.AddDapr();
+
+builder.Services.AddEventingSubscriber<FlowDaprSidecarAnnotations>();
 
 string executingPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
     ?? throw new("Where am I?");
