@@ -35,13 +35,41 @@ flowchart LR
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (the `global.json` pins 10.0.400 or a later 10.0 patch)
+- [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see below). The demo uses Aspire 13.x packages, so don't install the 17.x CLI.
 - [Docker](https://www.docker.com/) or [Podman](https://podman.io/docs/installation)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (see below)
 - [Diagrid Dapr Dev Dashboard](https://docs.diagrid.io/develop/local-development/dev-dashboard/) (optional, to inspect workflow instances)
 - A modern browser (Chrome or Edge recommended for Web MIDI support)
 - Optional: a hardware MIDI synthesizer connected via an audio/MIDI interface
+
+### Dapr runtime 1.19.2
+
+If you have an older Dapr runtime initialized (for example 1.16 from an earlier demo), remove it first:
+
+```bash
+dapr uninstall
+dapr init --runtime-version 1.19.2
+dapr --version
+```
+
+`dapr --version` must show `Runtime version: 1.19.2`.
+
+### Aspire CLI 13.6.5
+
+Install exactly this version (macOS and Linux):
+
+```bash
+curl -fsSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 13.6.5
+```
+
+On Windows (PowerShell):
+
+```powershell
+iex "& { $(irm https://aka.ms/aspire/get/install.ps1) } -Version 13.6.5"
+```
+
+Check it with `aspire --version`, which must show `13.6.5`. If you already have a newer Aspire CLI, run the command above again to replace it.
 
 ## Running the project
 
@@ -56,6 +84,22 @@ The Aspire dashboard opens automatically in your browser. From the resource list
 
 - Open the `note-stream-app` HTTP endpoint (or [http://localhost:5051](http://localhost:5051)) to load the P5.js frontend.
 - Use the `music-app` HTTP endpoint ([http://localhost:5500](http://localhost:5500)) to call workflow APIs directly.
+
+## Tests
+
+Unit tests for the workflow and its activities (no Dapr needed):
+
+```bash
+dotnet test --project ConcertoWorkflowSolution/ConcertoWorkflow.Tests
+```
+
+The smoke test starts the whole AppHost and runs through the endpoints below. It needs Docker and the Dapr runtime from above, and uses the fixed ports 5500, 5051 and 16379, so stop `aspire run` first:
+
+```bash
+dotnet test --project ConcertoWorkflowSolution/ConcertoWorkflow.SmokeTests
+```
+
+CI runs the unit tests, this smoke test and an `aspire run` check on every pull request and every Monday.
 
 ## Endpoints
 
