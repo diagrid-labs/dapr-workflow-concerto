@@ -1,9 +1,13 @@
 using System.Reflection;
 using CommunityToolkit.Aspire.Hosting.Dapr;
+using Aspire.Hosting.Lifecycle;
+using ConcertoWorkflow.AppHost;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 builder.AddDapr();
+
+builder.Services.AddEventingSubscriber<FlowDaprSidecarAnnotations>();
 
 string executingPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)
     ?? throw new("Where am I?");
@@ -38,8 +42,11 @@ File.WriteAllText(daprConfigPath, $"""
     """);
 
 var statestorePassword = builder.AddParameter("cache-password", "state-store-123", secret: true);
+// note: The image tag is pinned to an exact version and is bumped by hand,
+// because Dependabot can't see tags in C# code.
 var statestore = builder
     .AddValkey("statestore", 16379, statestorePassword)
+    .WithImageTag("9.1.2")
     .WithContainerName("workflow-state")
     .WithDataVolume("workflow-state-data");
 
