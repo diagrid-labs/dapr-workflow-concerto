@@ -21,7 +21,7 @@ aspire run
 
 Open `http://localhost:5051` for the frontend.
 
-To inspect workflow instances, run the [Diagrid Dapr Dev Dashboard](https://docs.diagrid.io/develop/local-development/dev-dashboard/) separately — it is a local binary, not part of `aspire run`:
+To inspect workflow instances, run the [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) separately. It is a local binary, not part of `aspire run`:
 
 ```bash
 diagrid-dev-dashboard
