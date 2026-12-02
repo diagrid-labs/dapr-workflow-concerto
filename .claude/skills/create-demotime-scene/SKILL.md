@@ -23,10 +23,10 @@ Example:
 title: 03 - Tech Setup
 version: 3
 scenes:
-  - title: Run Dapr dev dashboard
+  - title: Run the Dapr Dev Dashboard
     moves:
       - action: executeTerminalCommand
-        command: docker run -p 8080:8080 ghcr.io/diagridio/diagrid-dashboard:latest
+        command: diagrid-dev-dashboard
         terminalId: dev-dashboard
         insertTypingMode: character-by-character
         insertTypingSpeed: 50
@@ -77,10 +77,10 @@ insertTypingMode: character-by-character
 insertTypingSpeed: 50
 ```
 
-Example to run the Dapr dev dashboard container with docker:
+Example to run the Dapr Dev Dashboard, which opens at http://localhost:9090:
 ```yaml
 action: executeTerminalCommand
-command: docker run -p 8080:8080 ghcr.io/diagridio/diagrid-dashboard:latest
+command: diagrid-dev-dashboard
 terminalId: dev-dashboard
 insertTypingMode: character-by-character
 insertTypingSpeed: 50

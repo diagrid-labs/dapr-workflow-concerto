@@ -29,7 +29,7 @@ flowchart LR
 | **NoteStreamApp** (`note-stream-app`, port 5051) | Receives notes via Dapr service invocation, queues them as SSE events, and serves the front-end static files. |
 | **Dapr sidecars** | One sidecar per service (managed by Aspire). Handle service-to-service invocation between `music-app` and `note-stream-app`, and back the Dapr Workflow runtime in `music-app` with Valkey as the state store. |
 | **Valkey** (port 16379) | Workflow state store, used by the `music-app` Dapr sidecar to persist workflow execution history. Configured by the `workflow-store` component in `ConcertoWorkflow.AppHost/Resources/statestore.yaml`. |
-| **Dapr Dev Dashboard** (port 9090) | Diagrid's local dev dashboard binary. Reads from the same state store to inspect running and completed workflow instances. Started separately, not by `aspire run`. |
+| **Dapr Dev Dashboard** (port 9090) | Local dev dashboard binary. Reads from the same state store to inspect running and completed workflow instances. Started separately, not by `aspire run`. |
 | **Audio/MIDI Interface** | Optional hardware interface that routes MIDI messages from the browser to an external synthesizer. |
 | **Synthesizer** | External hardware synth that produces sound when using Web MIDI playback. |
 
@@ -39,7 +39,7 @@ flowchart LR
 - [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see below). The demo uses Aspire 13.x packages, so don't install the 17.x CLI.
 - [Docker](https://www.docker.com/) or [Podman](https://podman.io/docs/installation)
 - [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (see below)
-- [Diagrid Dapr Dev Dashboard](https://docs.diagrid.io/develop/local-development/dev-dashboard/) (optional, to inspect workflow instances)
+- [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) (optional, to inspect workflow instances)
 - A modern browser (Chrome or Edge recommended for Web MIDI support)
 - Optional: a hardware MIDI synthesizer connected via an audio/MIDI interface
 
@@ -130,27 +130,40 @@ curl -X POST http://localhost:5500/terminate/<id>
 curl -X POST http://localhost:5500/approve/<id>/true
 ```
 
-## Inspect workflows
+## Inspect the workflows with the Dapr Dev Dashboard
 
-Use the [Diagrid **Dapr Dev Dashboard**](https://docs.diagrid.io/develop/local-development/dev-dashboard/), a local binary that runs alongside `aspire run` (it is not started by Aspire).
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. Look at the `MusicWorkflow` you just started, its `MeasureLatencyActivity` and `SendNoteActivity` calls and their inputs and outputs.
 
-Install it once:
+Install it on macOS or Linux:
 
-```bash
-# macOS / Linux
+```sh
 curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh
+```
 
-# Windows (PowerShell)
+Or on Windows (PowerShell):
+
+```powershell
 iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex
 ```
 
-Then start it in a separate terminal while the app is running:
+Start it while the demo is running:
 
-```bash
+```sh
 diagrid-dev-dashboard
 ```
 
-Open [http://localhost:9090](http://localhost:9090). The dashboard discovers the state store of the running Dapr apps automatically and shows running and completed workflow instances with their full execution history.
+It opens your browser at `http://localhost:9090`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow overview" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
+
 
 ## Audio playback: Web MIDI vs Web Audio
 
