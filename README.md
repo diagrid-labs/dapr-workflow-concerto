@@ -39,7 +39,7 @@ flowchart LR
 - [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see below). The demo uses Aspire 13.x packages, so don't install the 17.x CLI.
 - [Docker](https://www.docker.com/) or [Podman](https://podman.io/docs/installation)
 - [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (see below)
-- [Diagrid Dapr Dev Dashboard](https://docs.diagrid.io/develop/local-development/dev-dashboard/) (optional, to inspect workflow instances)
+- [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) (optional, to inspect workflow instances)
 - A modern browser (Chrome or Edge recommended for Web MIDI support)
 - Optional: a hardware MIDI synthesizer connected via an audio/MIDI interface
 
